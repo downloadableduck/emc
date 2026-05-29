@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[10,)"
+issueTrackerURL = "https://github.com/downloadableduck/emc"
+license = "MIT"
+
+[[mods]]
+modId = "easy_mod_commands"
+version = "${version}"
+displayName = "Easy Mod Commands"
+authors = "downloadableduck"
+description = '''
+Run a simple command in chat to open the config of whatever mod you want.
+'''
+logoFile = "assets/icon.png"
+
+[[dependencies.easy_mod_commands]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.10,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.easy_mod_commands]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.10,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "easy_mod_commands.mixins.json"

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "easy_mod_commands",
+  "version": "${version}",
+  "name": "Easy Mod Commands",
+  "description": "Run a simple command in chat to open the config of whatever mod you want.",
+  "authors": [
+    "downloadableduck"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/project/easy-mod-commands",
+    "sources": "https://github.com/downloadableduck/emc"
+  },
+  "license": "MIT",
+  "icon": "assets/easy_mod_commands/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.jeff.easymodcommands.fabric.EasyModCommandsFabric"
+    ],
+    "client": [
+      "com.jeff.easymodcommands.fabric.client.EasyModCommandsFabricClient"
+    ]
+  },
+  "mixins": [
+    "easy_mod_commands.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.2",
+    "minecraft": ">=26.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "modmenu": "*"
+  },
+  "suggests": {
+    "another-mod": "*"
+  }
+}
