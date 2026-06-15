@@ -1,5 +1,6 @@
 package com.jeff.easymodcommands.fabric.client;
 
+import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.terraformersmc.modmenu.ModMenu;
 import net.fabricmc.api.ClientModInitializer;
@@ -12,8 +13,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 
 import java.net.URI;
 import java.util.Collection;
@@ -31,7 +34,8 @@ public final class EasyModCommandsFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         Collection<ModContainer> mods = FabricLoader.getInstance().getAllMods();
         for (ModContainer mod : mods) {
-            ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(ClientCommands.literal(mod.getMetadata().getId())
+
+            ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(ClientCommands.literal("emc:" + mod.getMetadata().getId())
                     .executes((context) -> {
                         Minecraft.getInstance().execute(() -> {
                             Screen configScreen = ModMenu.getConfigScreen(mod.getMetadata().getId(), null);

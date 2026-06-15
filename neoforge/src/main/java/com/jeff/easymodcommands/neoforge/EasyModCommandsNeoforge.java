@@ -30,6 +30,7 @@ public final class EasyModCommandsNeoforge {
 
     private static final String[] currentSuggestions = new String[] {
             "issues",
+            "homepage"
     };    public EasyModCommandsNeoforge() {
         // Run our common setup.
         ExampleMod.init();
@@ -37,7 +38,7 @@ public final class EasyModCommandsNeoforge {
     @SubscribeEvent
     public static void registerCommands(RegisterClientCommandsEvent event) {
         for (IModInfo mod : ModList.get().getMods()) {
-        event.getDispatcher().register((LiteralArgumentBuilder) LiteralArgumentBuilder.literal(mod.getModId())
+        event.getDispatcher().register((LiteralArgumentBuilder) LiteralArgumentBuilder.literal("emc:" + mod.getModId())
                 .executes((context) -> {
             Minecraft.getInstance().execute(() -> {
                 Optional<IConfigScreenFactory> configScreen = IConfigScreenFactory.getForMod(mod);
@@ -50,7 +51,7 @@ public final class EasyModCommandsNeoforge {
             });
             return 1;
     }));
-        event.getDispatcher().register((LiteralArgumentBuilder) LiteralArgumentBuilder.literal(mod.getModId())
+        event.getDispatcher().register((LiteralArgumentBuilder) LiteralArgumentBuilder.literal("emc:" + mod.getModId())
                 .then(
                         RequiredArgumentBuilder.argument("argument", StringArgumentType.greedyString())
                                 .suggests((_, builder) -> {
@@ -65,6 +66,7 @@ public final class EasyModCommandsNeoforge {
                                 .executes((context) -> {
                                     String argument = StringArgumentType.getString(context, "argument");
                                     Optional<String> issues = mod.getOwningFile().getConfig().getConfigElement("issueTrackerURL");
+                                    Optional<String> homepage = mod.getOwningFile().getConfig().getConfigElement("displayURL");
                                     LocalPlayer player = Minecraft.getInstance().player;
                                         if (argument.equals("issues")) {
                                             if (issues.isPresent()) {
@@ -74,10 +76,18 @@ public final class EasyModCommandsNeoforge {
                                             } else {
                                                 player.sendSystemMessage(Component.literal("No issue link was found for mod " + mod.getDisplayName() + " (" + mod.getModId() + ")").withStyle(ChatFormatting.RED));
                                             }
+                                        } else if (argument.equals("homepage")) {
+                                        if (homepage.isPresent()) {
+                                            player.sendSystemMessage(Component.literal(homepage.get()).withStyle(s -> {
+                                                return s.withClickEvent(new ClickEvent.OpenUrl(URI.create(homepage.get())));
+                                            }).withColor(Integer.parseInt("3B82F6", 16)).withStyle(ChatFormatting.UNDERLINE));
+                                        } else {
+                                            player.sendSystemMessage(Component.literal("No homepage was found for mod " + mod.getDisplayName() + " (" + mod.getModId() + ")").withStyle(ChatFormatting.RED));
                                         }
+                                    }
                                     return 1;
                                 })
                 ));
-    }
+        }
     }
 }
